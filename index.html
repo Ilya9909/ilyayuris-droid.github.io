@@ -40,7 +40,7 @@ nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:15px;fon
 header,footer,#cap,.ar{transition:opacity .28s}.fly header,.fly footer,.fly #cap,.fly .ar{opacity:0;pointer-events:none}
 /* ролик, обо мне, контакты */
 .pn{display:none;position:fixed;inset:0;z-index:10;background:#120f0d;overflow:auto;padding:76px 24px 40px}
-.pn:target,.pn.on{display:block}.js .pn:target:not(.on){display:none}
+.pn:target,.pn.on{display:block}@media(pointer:coarse){.pn,.pn *{touch-action:pan-y pinch-zoom}}.sw .x,.sw #so{opacity:0!important}.sw .pn.on{box-shadow:0 0 60px #000}.js .pn:target:not(.on){display:none}
 .x{position:fixed;z-index:3;right:28px;top:16px}.x svg{stroke:currentColor}
 .bx{width:min(100%,calc((100dvh - 375px)*1.778),1180px);min-width:min(100%,520px);margin:auto}
 .pic{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 24px 70px #000b;transform-origin:0 0;overflow:hidden}
@@ -63,7 +63,7 @@ footer b{font-weight:600}main{padding-bottom:92px}.gl main{padding:0}
 @media(max-width:1180px){header{padding:0 26px;gap:18px}nav{gap:18px}}@media(max-width:1040px){.rl{display:none}.tabs a{padding:0 15px}}
 @media(max-width:760px){.gl .ar{display:none}header{height:62px;padding:0 16px;gap:12px;grid-template-columns:1fr auto}.rl{display:block;font-size:12px}.nm{font-size:24px}nav{gap:10px;font-size:13.500px}footer{height:64px;gap:8px}footer a{width:50px;justify-content:center;padding:0}footer .tk{width:auto;padding:0 24px;margin-right:6px}footer b{display:none}
 .tabs{position:absolute;left:50%;top:72px;transform:translateX(-50%)}.tabs a{padding:0 20px;font-size:16px}#fy{margin-top:76px}.film{padding:0 11vw}
-#cap b{font-size:16px}nav .w{height:38px;padding:0 11px 0 4px;gap:7px;font-size:13.500px}nav .w i{width:28px;height:28px}header .rl{font-size:10.500px;letter-spacing:-.01em}.pn{padding:72px 18px 32px}.x{right:14px;top:10px}.me{grid-template-columns:1fr;gap:26px}.me>i{aspect-ratio:1;background-position:50% 12%}.ct{grid-template-columns:1fr;gap:10px}.ct a{min-height:74px}h2{font-size:23px}.v .bx{width:min(100%,calc((100dvh - 190px)*.5625))}}
+#cap b{font-size:16px}#cap span{font-size:12px}nav .w{height:38px;padding:0 11px 0 4px;gap:7px;font-size:13.500px}nav .w i{width:28px;height:28px}header .rl{font-size:10.500px;letter-spacing:-.01em}.pn{padding:72px 18px 32px}.x{right:14px;top:10px}.me{grid-template-columns:1fr;gap:26px}.me>i{aspect-ratio:1;background-position:50% 12%}.ct{grid-template-columns:1fr;gap:10px}.ct a{min-height:74px}h2{font-size:23px}.v .bx{width:min(100%,calc((100dvh - 190px)*.5625))}}
 /* рилсы на весь экран */
 #rv{padding:0;overflow:hidden;background:#000}.rw{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}.rw::-webkit-scrollbar{display:none}.rs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background-color:#000;background-size:cover;background-position:center;background-repeat:no-repeat}.rs.w{background-size:contain}.rs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rs.w video{object-fit:contain;background:#000}
 .no{position:absolute;left:18px;top:24px;font-size:16px;font-weight:600;color:#f3e6cc;text-shadow:0 1px 6px #000}.sn{position:absolute;right:16px;bottom:max(26px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#f3e6cc;background:#1a1614e0;border:1px solid #ffffff1f}.sn[hidden]{display:none}.sn .mu,.sn.off .wv{display:none}.sn.off .mu{display:block}
@@ -283,15 +283,24 @@ function rvOpen(k){rvBuild();const i=RL.findIndex(o=>o.k===k);if(rvi!==i){rvi=-1
 function rvStop(){if(V){V.pause();V.remove()}rvi=-1}
 document.querySelectorAll('.ct a[href^=mailto]').forEach(a=>a.addEventListener('click',()=>{const s=a.querySelector('small'),t=s.textContent;try{navigator.clipboard.writeText(t).then(()=>{s.textContent=en?'Address copied':'Адрес скопирован';setTimeout(()=>s.textContent=t,2200)},()=>{})}catch(e){}}));
 /* окна */
-function show(id,from){let p=document.getElementById(id);if(!p)return;if(p.classList.contains('r')&&phone()){rvOpen(p.dataset.k);p=$('#rv')}else if(open_&&open_.id==='rv')rvStop();hide(1);if(from&&from.full)from.id=id;open_=p;p.classList.add('on');p.scrollTop=0;const pic=p.querySelector('.pic'),k=p.dataset.k;
+function show(id,from){let p=document.getElementById(id);if(!p)return;if(p.classList.contains('r')&&phone()){rvOpen(p.dataset.k);p=$('#rv')}else if(open_&&open_.id==='rv')rvStop();hide(1);if(from&&from.full)from.id=id;open_=p;p.classList.add('on');p.scrollTop=0;if(!hst){try{history.pushState({iy:1},'');hst=1}catch(e){}}const pic=p.querySelector('.pic'),k=p.dataset.k;
  if(p.classList.contains('r')){const v=vid(k);if(v){pic.append(v);v.controls=true;v.muted=!D.find(o=>o.k===k).s;go(v);ahead(k)}}
  if(!still){p.animate([{backgroundColor:from&&from.full?(pic?'#0d0c0b':'#fff1d8'):'#120f0d00'},{backgroundColor:'#120f0d'}],{duration:from&&from.full&&!pic?620:320});
   if(from&&pic){const r=pic.getBoundingClientRect();pic.animate([{transform:`translate(${from.x-r.x}px,${from.y-r.y}px) scale(${from.w/r.width},${from.h/r.height})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.75,.2,1)'})}
   p.querySelectorAll('.tx,.x,.me').forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration:560}))}
  p.querySelector('.x').focus({preventScroll:true})}
-function hide(q){if(!open_)return;const p0=open_,pc=p0.querySelector('.pic'),rc=pc&&pc.getBoundingClientRect();p0._r=rc&&rc.width?{x:rc.x,y:rc.y,w:rc.width,h:rc.height}:null;const v=open_.querySelector('video');if(p0.id==='rv')rvStop();else if(v){halt(v);v.controls=false;v.muted=true;v.remove()}open_.classList.remove('on');open_=null;if(!q){if(location.hash)history.replaceState(null,'',' ');gl_&&$('#gl').focus({preventScroll:true});back_(p0);wake()}}
+let hst=0,skp=0,swx=0;
+function hide(q){if(!open_)return;const p0=open_,pc=p0.querySelector('.pic'),rc=pc&&pc.getBoundingClientRect();p0._r=rc&&rc.width?{x:rc.x,y:rc.y,w:rc.width,h:rc.height}:null;const v=open_.querySelector('video');if(p0.id==='rv')rvStop();else if(v){halt(v);v.controls=false;v.muted=true;v.remove()}open_.classList.remove('on');open_.style.transform='';open_=null;if(!q){if(location.hash)history.replaceState(history.state,'',' ');if(hst){hst=0;skp=1;history.back()}gl_&&$('#gl').focus({preventScroll:true});back_(p0);wake()}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-p],.x,.film a');if(a){e.preventDefault();a.classList.contains('x')?hide():show(a.dataset.p);return}if(e.target===open_)hide()});
 addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('popstate',()=>{if(skp){skp=0;return}hst=0;if(open_)hide()});
+{let g=null;const back=(p,x)=>{p.style.transition='transform .22s cubic-bezier(.2,.8,.3,1)';p.style.transform='';setTimeout(()=>{p.style.transition='';root.classList.remove('sw')},230)};
+addEventListener('touchstart',e=>{const t=e.touches[0];/* у самых краёв работает жест телефона */g=e.touches.length===1&&open_&&open_.contains(e.target)&&!e.target.closest('input,textarea,.fs')&&t.clientX>26&&t.clientX<innerWidth-26&&!(window.visualViewport&&visualViewport.scale>1.05)?{p:open_,x:t.clientX,y:t.clientY,d:0,m:0,t:e.timeStamp}:null},{passive:true});
+addEventListener('touchmove',e=>{if(!g)return;if(e.touches.length>1||g.p!==open_){if(g.m)back(g.p);g=null;return}const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.m){if(Math.hypot(dx,dy)<10)return;if(Math.abs(dx)<Math.abs(dy)*1.3){g=null;return}g.m=1;root.classList.add('sw')}if(e.cancelable)e.preventDefault();g.d=dx;g.p.style.transform=`translateX(${dx.toFixed(1)}px)`},{passive:false});
+addEventListener('touchend',e=>{const s=g;g=null;if(!s||!s.m)return;const v=Math.abs(s.d)/Math.max(1,e.timeStamp-s.t);if(Math.abs(s.d)<(v>.45?34:innerWidth*.26)){back(s.p);return}
+ const end=()=>{swx=s.d;s.p.style.transition='';root.classList.remove('sw');if(open_===s.p)hide()};if(s.p.dataset.k&&gl_||still){end();return}s.p.style.transition='transform .18s ease-in';s.p.style.transform=`translateX(${Math.sign(s.d)*innerWidth}px)`;setTimeout(end,180)});
+addEventListener('touchcancel',()=>{if(g&&g.m)back(g.p);g=null})}
+
 
 /* ───── обо мне: фокус, стол, хлопушка ───── */
 {const me=$('#me'),ph=me.querySelector('.ph'),tp=me.querySelector('.tp'),fo=$('#fo'),vf=me.querySelector('.vf'),SH=.62;let fr=0;
@@ -461,9 +470,9 @@ F.forEach((f,i)=>{f.id=i;f.pos=f.to=0;f.vel=0;f.h=100;f.cy=0;f.amp=0;f.wi=0;f.hw
 const lerp=(a,b,t)=>a+(b-a)*t,mod=(a,n)=>((a%n)+n)%n,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=t=>(t=clamp(t,0,1),t*t*(3-2*t));
 /* размеры лент для режима m */
 function plan(m){/* подпись над верхней лентой; поднимается только одна лента сразу, поэтому запас между ними общий */
- const H=innerHeight-(mob?64:74),y0=mob?62+78:72+10,cap=mob?44:46,pad=mob?2:4,GP=Math.round(H*(mob?.034:.05)),av=H-y0-cap-pad*2-GP,[at,ab]=[[mob?.40:.80,mob?.14:.50],[mob?.30:.56,mob?.18:.70]][m],K=1.36,kt=K*.96,kb=K*1.04;
- const R=mob?(m?.42:2.05):(m?.50:1.8),q=kt*(1+at/2)+kb*R*(1+ab*.4)+.6*Math.max(kt*at,kb*R*ab)/2;
- const ht=Math.min(av/q,mob?(m?H*.46:W*.325):(m?H*.4:Math.max(W*.15,150))),hb=Math.min(ht*R,mob?(m?W*.34:W*.72):H*.36),t=ht*kt,b=hb*kb,g=.6*Math.max(t*at,b*ab)/2,rest=Math.max(0,av-t*(1+at/2)-b*(1+ab*.4)-g)/3;
+ const H=innerHeight-(mob?64:74),y0=mob?62+78:72+10,cap=mob?44:46,pad=mob?2:4,GP=Math.round(H*(mob?.042:.055)),av=H-y0-cap-pad*2-GP,[at,ab]=[[mob?.40:.80,mob?.14:.50],[mob?.30:.56,mob?.18:.70]][m],K=1.36,kt=K*.96,kb=K*1.04;
+ const R=mob?(m?.44:1.86):(m?.53:1.62),q=kt*(1+at/2)+kb*R*(1+ab*.4)+.78*Math.max(kt*at,kb*R*ab)/2;
+ const ht=Math.min(av/q,mob?(m?H*.46:W*.325):(m?H*.4:Math.max(W*.15,150))),hb=Math.min(ht*R,mob?(m?W*.34:W*.72):H*.36),t=ht*kt,b=hb*kb,g=.78*Math.max(t*at,b*ab)/2,rest=Math.max(0,av-t*(1+at/2)-b*(1+ab*.4)-g)/3;
  const top=m,bot=1-m,ct=y0+cap+pad+rest*.35+t*(1+at)/2,r=[];r[top]={h:ht,cy:ct,a:at};r[bot]={h:hb,cy:ct+t/2+rest*1.65+GP+g+b/2,a:ab};return{r,cy:y0+rest*.2}}
 let PL,capY=0;
 function size(){dp=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;mob=W<=760;dp=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);gl.viewport(0,0,cv.width,cv.height);PL=[plan(0),plan(1)];place_()}
@@ -509,7 +518,7 @@ function lens(f){const g=1-Math.min(1,fe*4);if(g<=0)return;for(let i=0;i<f.n;i++
 let pin=null,fly=null,fe=0;const cam=new Float32Array([1,0,0]),LT=new Float32Array([0,0,1,0]);
 const cover=o=>{const w=o.r&&mob&&o.a>1?W:Math.max(W,H*o.a)*(o.a<1&&W>H?.62:1);return{x:(W-w)/2,y:(H-w/o.a)/2,w,h:w/o.a}};
 function enter(f,i){if(pin)return;const o=f.o[i],id=o.end?'talk':'p-'+o.k;pin={n:f.id,i};if(still){show(id);return}if(o.r&&phone()){rvBuild();rvi=-1;rvSet(i)}fly={t:0,d:.62,to:cover(o),id,dir:1};root.classList.add('fly');wake()}
-back_=p=>{root.classList.remove('fly');if(p.id==='rv'){const i=F[1].o.findIndex(o=>o.k===p.dataset.k);if(pin&&pin.i!==i){pin=null;F[1].pos=F[1].to=F[1].wi=i;foc=1}p._r=null}if(!pin)return;const o=F[pin.n].o[pin.i];if(still||(p.dataset.k||'end')!==o.k){pin=null;fly=null;fe=0;cam.set([1,0,0]);wake();return}const r=p._r;fly={t:0,d:.52,to:r||cover(o),dir:-1};wake()};
+back_=p=>{root.classList.remove('fly');const sx=swx;swx=0;if(p.id==='rv'){const i=F[1].o.findIndex(o=>o.k===p.dataset.k);if(pin&&pin.i!==i){pin=null;F[1].pos=F[1].to=F[1].wi=i;foc=1}p._r=null}if(!pin)return;const o=F[pin.n].o[pin.i];if(still||(p.dataset.k||'end')!==o.k){pin=null;fly=null;fe=0;cam.set([1,0,0]);wake();return}const r=p._r;fly={t:0,d:.52,to:r||(c=>({...c,x:c.x+sx}))(cover(o)),dir:-1};wake()};
 function camera(dt){if(!fly){return}const f=F[pin.n];fly.t=Math.min(1,fly.t+dt/fly.d);const t=fly.t,e=fly.dir>0?(t<.72?1.35*t*t/(.72*1.35):1-(1-t)**2*(1-.72)/((1-.72)**2)):(1-t)**3,l=(fe=e,shape(f),rect(f,pin.i)),T=fly.to,z1=T.w/l.w,z=Math.exp(Math.log(z1)*e),q=Math.abs(z1-1)<.01?e:(z-1)/(z1-1),lx=l.x+l.w/2,ly=l.y+l.h/2,cx=lerp(lx,T.x+T.w/2,q),cy=lerp(ly,T.y+T.h/2,q);cam[0]=z;cam[1]=cx-lx*z;cam[2]=cy-ly*z;
  if(t>=1){const d=fly;fly=null;cam.set([1,0,0]);fe=0;if(d.dir>0)show(d.id,Object.assign({full:1},d.to));else pin=null}}
 function which(y){return Math.abs(y-F[0].cy)/F[0].h<Math.abs(y-F[1].cy)/F[1].h?0:1}
